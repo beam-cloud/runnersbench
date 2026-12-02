@@ -193,6 +193,17 @@
       "pricing_source": "https://run.cloud/pricing"
     },
     {
+      "provider": "beam",
+      "name": "Beam",
+      "label": "beam-4vcpu-ubuntu-2404",
+      "arch": "x64",
+      "price_per_minute": 0.006,
+      "billing": {"increment_seconds": 1},
+      "enabled": true,
+      "notes": "beam.cloud. Ubuntu 24.04, 4 vCPU, 16 GiB, 50 GiB disk, a fresh VM per job with Docker and Compose, deleted when the job ends. Billed per second, no plan or per-job fees.",
+      "pricing_source": "https://docs.beam.cloud/v2/vm/github-runners#runner-sizes-and-pricing"
+    },
+    {
       "provider": "archil",
       "name": "Archil",
       "label": "archil-ubuntu-24.04-4cpu",
