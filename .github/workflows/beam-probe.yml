@@ -9,16 +9,13 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  cache-line:
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [stage-org-permissions-4vcpu-ubuntu-2404, ubuntu-24.04]
-    runs-on: ${{ matrix.runner }}
+  memory-hold:
+    # Keeps the VM busy with memory work for a few minutes, so the host side can be inspected.
+    runs-on: stage-org-permissions-4vcpu-ubuntu-2404
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - run: |
-          lscpu | grep -E 'Model name|^CPU\(s\)|Hypervisor|L3'
-          gcc -O2 -pthread -o /tmp/ccdprobe probe/ccdprobe.c
-          /tmp/ccdprobe
+          gcc -O2 -o /tmp/memprobe probe/memprobe.c
+          end=$((SECONDS + 300))
+          while [ $SECONDS -lt $end ]; do /tmp/memprobe; done
