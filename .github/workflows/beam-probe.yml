@@ -9,15 +9,17 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  memory:
-    runs-on: stage-org-permissions-4vcpu-ubuntu-2404
-    timeout-minutes: 20
+  docker-steps:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [stage-org-permissions-4vcpu-ubuntu-2404, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-      - run: |
-          gcc -O2 -o /tmp/memprobe probe/memprobe.c
-          /tmp/memprobe
-          /tmp/memprobe
-          # Stays on memory work a little longer, so the host side can be inspected.
-          end=$((SECONDS + 120))
-          while [ $SECONDS -lt $end ]; do /tmp/memprobe > /dev/null; done
+      - run: bash probe/docker-steps.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ matrix.runner }}
+          path: /tmp/build.log
