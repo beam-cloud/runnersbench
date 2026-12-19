@@ -9,13 +9,15 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  memory-hold:
-    # Keeps the VM busy with memory work for a few minutes, so the host side can be inspected.
+  memory:
     runs-on: stage-org-permissions-4vcpu-ubuntu-2404
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - run: |
           gcc -O2 -o /tmp/memprobe probe/memprobe.c
-          end=$((SECONDS + 300))
-          while [ $SECONDS -lt $end ]; do /tmp/memprobe; done
+          /tmp/memprobe
+          /tmp/memprobe
+          # Stays on memory work a little longer, so the host side can be inspected.
+          end=$((SECONDS + 120))
+          while [ $SECONDS -lt $end ]; do /tmp/memprobe > /dev/null; done
