@@ -229,7 +229,8 @@ jobs:
   # The cold and cached Docker builds run in separate jobs, so the cached build starts on a fresh runner
   # and providers that keep builder state between jobs save it when the first job ends.
   docker-cold:
-    needs: setup
+    # Diagnostic: on staging's one machine, build only after the benchmark job, so the two don't overlap.
+    needs: [setup, bench]
     if: ${{ fromJSON(needs.setup.outputs.docker).include[0] }}
     name: docker cold ${{ matrix.label }} (${{ matrix.rep }})
     runs-on: ${{ matrix.label }}
