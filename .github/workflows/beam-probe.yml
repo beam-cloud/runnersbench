@@ -9,7 +9,7 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  memory:
+  cache-line:
     strategy:
       fail-fast: false
       matrix:
@@ -19,9 +19,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: |
-          grep -H . /sys/kernel/mm/transparent_hugepage/enabled /sys/kernel/mm/transparent_hugepage/defrag
-          grep -E 'MemTotal|MemFree|MemAvailable|AnonHugePages' /proc/meminfo
-          lscpu | grep -E 'Model name|^CPU\(s\)|Hypervisor'
-          gcc -O2 -o /tmp/memprobe probe/memprobe.c
-          /tmp/memprobe
-          /tmp/memprobe
+          lscpu | grep -E 'Model name|^CPU\(s\)|Hypervisor|L3'
+          gcc -O2 -pthread -o /tmp/ccdprobe probe/ccdprobe.c
+          /tmp/ccdprobe
