@@ -1,0 +1,21 @@
+name: Beam probe
+
+on:
+  push:
+    branches: [beam-stage-probe]
+
+# Shares the benchmark's group so it never runs beside a benchmark on staging's one machine.
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: stage-org-permissions-4vcpu-ubuntu-2404
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash probe/probe.sh
