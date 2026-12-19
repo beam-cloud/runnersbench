@@ -78,7 +78,7 @@
       "arch": "x64",
       "price_per_minute": 0.008,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "luxor.ai (formerly Tenki). $0.002 per vCPU-minute.",
       "pricing_source": "https://luxor.ai/docs/pricing"
     },
@@ -90,7 +90,7 @@
       "price_per_minute": 0.008,
       "billing": {"increment_seconds": 1},
       "docker_cache_url": "https://cache.avrea.com/",
-      "enabled": true,
+      "enabled": false,
       "notes": "Pinned to Ubuntu 24.04 to match GitHub. Billed per second.",
       "pricing_source": "https://avrea.com/pricing"
     },
@@ -102,7 +102,7 @@
       "price_per_minute": 0.006,
       "billing": {"increment_seconds": 1},
       "docker_cache_url": "https://cache.avrea.com/",
-      "enabled": true,
+      "enabled": false,
       "notes": "The same 4 vCPU as avrea-ubuntu-24.04-4-vcpu with half the memory (8 GB), at a lower rate. Pinned to Ubuntu 24.04. Billed per second.",
       "pricing_source": "https://avrea.com/pricing"
     },
@@ -116,7 +116,7 @@
       "pricing_caveat": "Needs a plan: Developer is $20 a month with 2,000 minutes included.",
       "docker_cache": "depot",
       "depot_project": "j2fr3mzd6c",
-      "enabled": true,
+      "enabled": false,
       "pricing_source": "https://depot.dev/docs/github-actions/runner-types"
     },
     {
@@ -126,7 +126,7 @@
       "arch": "x64",
       "price_per_minute": 0.008,
       "billing": {"increment_seconds": 60},
-      "enabled": true,
+      "enabled": false,
       "notes": "Pinned to Ubuntu 24.04 to match GitHub.",
       "pricing_source": "https://www.warpbuild.com/pricing"
     },
@@ -137,7 +137,7 @@
       "arch": "x64",
       "price_per_minute": 0.006,
       "billing": {"increment_seconds": 60},
-      "enabled": true,
+      "enabled": false,
       "notes": "4 vCPU and 8 GB on WarpBuild's bare-metal fleet (the 2x xfast size, which has twice the vCPUs of the standard 2x). Pinned to Ubuntu 24.04.",
       "pricing_source": "https://www.warpbuild.com/docs/ci/cloud-runners#linux-x86-64-xfast"
     },
@@ -148,7 +148,7 @@
       "arch": "x64",
       "price_per_minute": 0.004,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "Pinned to Ubuntu 24.04 to match GitHub; the bare label runs 26.04. $0.001 per vCPU-minute, billed per second.",
       "pricing_source": "https://checklane.sh/pricing"
     },
@@ -161,7 +161,7 @@
       "billing": {"increment_seconds": 1},
       "pricing_caveat": "Billed at 20 credits a minute; the price assumes $0.0006 a credit, the Performance plan's rate.",
       "docker": false,
-      "enabled": true,
+      "enabled": false,
       "notes": "CircleCI Linux VM, large (4 vCPU, 15 GB), on the ubuntu-2404 image. Runs .circleci/config.yml, started by the bench-circleci job.",
       "pricing_source": "https://circleci.com/pricing/price-list/",
       "circleci": {
@@ -178,7 +178,7 @@
       "price_per_minute": 0.007,
       "billing": {"increment_seconds": 1},
       "docker_cache": "groundbox",
-      "enabled": true,
+      "enabled": false,
       "notes": "groundbox.dev. Ubuntu 24.04, one Firecracker microVM per job. $0.007 a minute since 1 December 2026; teams made before then pay $0.006 until 1 March 2027.",
       "pricing_source": "https://groundbox.dev/pricing"
     },
@@ -189,7 +189,7 @@
       "arch": "arm64",
       "price_per_minute": 0.006,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "4 vCPU / 16 GB, Ubuntu 24.04 on Google Axion (C4A), a fresh VM per job.",
       "pricing_source": "https://groundbox.dev/docs/ci/arm64"
     },
@@ -201,7 +201,7 @@
       "price_per_minute": 0.008,
       "billing": {"increment_seconds": 60},
       "docker_cache": "blacksmith",
-      "enabled": true,
+      "enabled": false,
       "pricing_source": "https://www.blacksmith.sh/pricing"
     },
     {
@@ -212,7 +212,7 @@
       "price_per_minute": 0.004,
       "billing": {"increment_seconds": 60, "minimum_seconds": 60, "grace_seconds": 15},
       "docker_cache": "namespace",
-      "enabled": true,
+      "enabled": false,
       "notes": "4x8 is Namespace's standard 4 vCPU shape: 4 compute units at $0.001 each. Usage above a plan's included unit minutes is billed at the $0.006 overage rate.",
       "pricing_source": "https://namespace.so/pricing"
     },
@@ -223,7 +223,7 @@
       "arch": "x64",
       "price_per_minute": 0.00133333,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "Large is Celesto's 4 vCPU / 16 GB size on Ubuntu 24.04. Billed per second of runtime, which also includes runner preparation and cleanup.",
       "pricing_source": "https://celesto.ai/docs/ci"
     },
@@ -234,7 +234,7 @@
       "arch": "x64",
       "price_per_minute": 0.0024,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "usejog.com. Ubuntu 24.04, billed per second.",
       "pricing_source": "https://usejog.com/#pricing"
     },
@@ -245,7 +245,7 @@
       "arch": "x64",
       "price_per_minute": 0.0048,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "Jog's faster tier on AMD Zen 5 CPUs, at twice the price of jog-4vcpu. Ubuntu 24.04, 4 vCPU, 16 GB, billed per second.",
       "pricing_source": "https://usejog.com/docs/runners"
     },
@@ -256,7 +256,7 @@
       "arch": "x64",
       "price_per_minute": null,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "runjob.eu (Puzl Cloud). No fixed sizes: free-plan jobs get up to 12 vCPU and 32 GB on shared cores. Billed per second for load, not time: EUR 0.00002 per vCPU-second used plus EUR 0.000001 per GB-second, so there's no per-minute price.",
       "pricing_source": "https://runjob.eu/#Pricing"
     },
@@ -268,7 +268,7 @@
       "price_per_minute": 0.0035,
       "billing": {"increment_seconds": 1},
       "pricing_caveat": "Needs a plan from $20 a month, which comes back as CI and VM time.",
-      "enabled": true,
+      "enabled": false,
       "notes": "boat.dev. Ubuntu 24.04, 4 vCPU, 8 GB, one fresh VM per job, billed per second at boat's CI rate; job starts are free. Needs a plan from $20/month; the plan amount comes back as CI and VM time.",
       "pricing_source": "https://docs.boat.dev/ci#cost"
     },
@@ -280,7 +280,7 @@
       "price_per_minute": 0.00054,
       "billing": {"increment_seconds": 1},
       "pricing_caveat": "Pro is $20 a month and includes $20 of running time. Hobby is free with lower limits.",
-      "enabled": true,
+      "enabled": false,
       "notes": "homemade.dev. Ubuntu 24.04, 4 vCPU, 8 GB, one fresh microVM per job, billed per second. Pro is $20 a month and includes $20 of running time.",
       "pricing_source": "https://homemade.dev/pricing"
     },
@@ -303,7 +303,7 @@
       "price_per_minute": 0.009,
       "billing": {"increment_seconds": 60},
       "pricing_caveat": "Needs the Developer plan, with a $10 monthly minimum that usage counts toward. Uploads such as cache saves cost $0.07 per GB.",
-      "enabled": true,
+      "enabled": false,
       "notes": "archil.com (preview). Ubuntu 24.04, 4 vCPU, 16 GiB, a fresh Firecracker microVM per job. Billed as sandbox compute at $0.055 per vCPU-hour plus $0.020 per GiB-hour, sampled each minute.",
       "pricing_source": "https://docs.archil.com/compute/ci-runners"
     },
@@ -327,7 +327,7 @@
       "price_per_minute": 0.0125,
       "billing": {"increment_seconds": 60},
       "pricing_caveat": "Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.",
-      "enabled": true,
+      "enabled": false,
       "notes": "Bitrise Build Hub. A machine pool on Linux Medium (4 vCPU, 16 GB, AMD EPYC), a fresh VM per job; the label is the pool's name. Billing increment not stated; assumed per minute.",
       "pricing_source": "https://bitrise.io/pricing"
     },
@@ -340,7 +340,7 @@
       "price_per_minute": 0.03,
       "billing": {"increment_seconds": 60},
       "pricing_caveat": "Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.",
-      "enabled": true,
+      "enabled": false,
       "notes": "Bitrise Build Hub, with macOS 26; the label is the pool's name. The pool ran on an M5 Pro (9 vCPU, 27 GB), but the price is the smallest Mac's, the M6 Large (6 vCPU, 14 GB); Bitrise doesn't list an M5 Pro rate. Billing increment not stated; assumed per minute.",
       "pricing_source": "https://bitrise.io/pricing"
     },
@@ -352,7 +352,7 @@
       "price_per_minute": 0.000567,
       "billing": {"increment_seconds": 1},
       "pricing_caveat": "Pro is $20 a month and includes $20 of usage. The free plan runs one instabox-medium machine at a time.",
-      "enabled": true,
+      "enabled": false,
       "notes": "instabox.sh. Ubuntu 24.04, 4 vCPU, 8 GiB, a fresh machine per job. $0.004 per vCPU-hour plus $0.00225 per GiB-hour, billed per second.",
       "pricing_source": "https://instabox.sh/pricing"
     },
@@ -363,7 +363,7 @@
       "arch": "x64",
       "price_per_minute": 0.008,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "starsling.dev. Ubuntu 24.04, 4 vCPU, 16 GB, 5th Gen AMD EPYC, a single-use VM per job. Afterburner, on for every organization, adds up to 25% more CPU and 50% more RAM to a running step at no extra cost.",
       "pricing_source": "https://starsling.dev/pricing"
     },
@@ -374,7 +374,7 @@
       "arch": "x64",
       "price_per_minute": 0.006,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "runloft.dev. Ubuntu 24.04, 4 vCPU, 12 GB, a fresh microVM per job. arm64 and macOS are enabled per account on request.",
       "pricing_source": "https://runloft.dev/docs/machine-types/"
     },
@@ -386,7 +386,7 @@
       "price_per_minute": 0.008,
       "billing": {"increment_seconds": 60},
       "pricing_caveat": "Needs a plan: Pro is $20 a month with 5,000 2-vCPU minutes included.",
-      "enabled": true,
+      "enabled": false,
       "notes": "monkci.com. Ubuntu 24.04, 4 vCPU, a dedicated ephemeral VM per job on GCP. actions/cache is served from a co-located cache. Its Docker layer cache needs MonkCi-Inc/build-push-action, so the Docker builds use type=gha. Billing increment not stated; assumed per minute.",
       "pricing_source": "https://monkci.com/docs/pricing"
     },
@@ -409,7 +409,7 @@
       "price_per_minute": 0.005,
       "billing": {"increment_seconds": 60},
       "pricing_caveat": "Needs a plan: Developer is $5 a month with 2,000 free small-equivalent minutes (1,000 on this size), and one seat; more seats need Launch, $19 a month.",
-      "enabled": true,
+      "enabled": false,
       "notes": "latchkey.dev. Ubuntu 24.04, 4 vCPU, 16 GB, 100 GB disk, a fresh VM per job on AWS m6a-class hardware. Its GitHub App asks for write access to code, workflows and pull requests, for its self-healing.",
       "pricing_source": "https://latchkey.dev/pricing"
     },
@@ -420,7 +420,7 @@
       "arch": "x64",
       "price_per_minute": 0.0048,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "tuist.dev. Ubuntu 24.04, 4 vCPU, 16 GB, one Kata VM per job on AMD Ryzen 9 9950X hosts. A profile created in the Tuist dashboard; billed per millisecond.",
       "pricing_source": "https://tuist.dev/pricing"
     },
@@ -432,7 +432,7 @@
       "os": "macos",
       "price_per_minute": 0.05,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "Apple M5 Pro, 8 vCPU, 24 GB, macOS 26. Tuist's smallest macOS size.",
       "pricing_source": "https://tuist.dev/pricing"
     },
@@ -445,7 +445,7 @@
       "price_per_minute": 0.04,
       "billing": {"increment_seconds": 60},
       "pricing_caveat": "macOS jobs need a paid plan; Pro is $20 a month and includes $20 of usage.",
-      "enabled": true,
+      "enabled": false,
       "notes": "6 vCPU, 8 GiB, a fresh macOS VM per job. Instabox's smallest macOS size. Billed per minute, each job rounded up to a whole minute.",
       "pricing_source": "https://instabox.sh/docs/use-cases/ci"
     },
@@ -456,8 +456,20 @@
       "arch": "x64",
       "price_per_minute": 0.006,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "beam.cloud. Ubuntu 24.04, 4 vCPU, 16 GiB, 50 GiB disk, a fresh VM per job with Docker and Compose, deleted when the job ends. Billed per second. Its enhanced cache, on by default, keeps Go, npm, pip and Composer downloads between jobs in the same repository.",
+      "pricing_source": "https://docs.beam.cloud/v2/vm/github-runners#runner-sizes-and-pricing"
+    },
+    {
+      "provider": "beam-stage",
+      "name": "Beam (staging)",
+      "label": "stage-org-permissions-4vcpu-ubuntu-2404",
+      "arch": "x64",
+      "price_per_minute": 0.006,
+      "billing": {"increment_seconds": 1},
+      "enabled": true,
+      "docker_cache": "beam",
+      "notes": "beam.cloud staging. Ubuntu 24.04, 4 vCPU, 16 GiB, a fresh VM per job; Docker's data is kept per repository.",
       "pricing_source": "https://docs.beam.cloud/v2/vm/github-runners#runner-sizes-and-pricing"
     },
     {
@@ -504,7 +516,7 @@
       "price_per_minute": 0.008,
       "billing": {"increment_seconds": 60},
       "pricing_caveat": "Free on public repos. This is GitHub's 4-core larger runner rate, which needs a GitHub Team ($4 per user a month) or Enterprise Cloud plan.",
-      "enabled": true,
+      "enabled": false,
       "notes": "4 vCPU / 16 GB on public repos, where it is free; priced at the 4-core arm64 larger runner rate.",
       "pricing_source": "https://docs.github.com/en/billing/reference/actions-runner-pricing"
     },
@@ -516,7 +528,7 @@
       "price_per_minute": 0.024,
       "billing": {"increment_seconds": 1},
       "docker_cache_url": "https://cache.avrea.com/",
-      "enabled": true,
+      "enabled": false,
       "notes": "Runs on Apple M5 Max hardware. Pinned to Ubuntu 24.04.",
       "pricing_source": "https://avrea.com/pricing"
     },
@@ -528,7 +540,7 @@
       "price_per_minute": 0.005,
       "billing": {"increment_seconds": 60},
       "docker_cache": "blacksmith",
-      "enabled": true,
+      "enabled": false,
       "pricing_source": "https://www.blacksmith.sh/pricing"
     },
     {
@@ -541,7 +553,7 @@
       "pricing_caveat": "Needs a plan: Developer is $20 a month with 2,000 minutes included.",
       "docker_cache": "depot",
       "depot_project": "j2fr3mzd6c",
-      "enabled": true,
+      "enabled": false,
       "pricing_source": "https://depot.dev/docs/github-actions/runner-types"
     },
     {
@@ -574,7 +586,7 @@
       "arch": "arm64",
       "price_per_minute": 0.006,
       "billing": {"increment_seconds": 60},
-      "enabled": true,
+      "enabled": false,
       "pricing_source": "https://www.warpbuild.com/pricing"
     },
     {
@@ -585,7 +597,7 @@
       "price_per_minute": 0.0022,
       "billing": {"increment_seconds": 60},
       "docker_cache": "flamewill",
-      "enabled": true,
+      "enabled": false,
       "notes": "A fresh ARM64 machine per job, 190 GB local NVMe. Prepaid credit from $10, billed per minute, no subscription.",
       "pricing_source": "https://flamewill.com/pricing/"
     },
@@ -596,7 +608,7 @@
       "arch": "x64",
       "price_per_minute": 0.004,
       "billing": {"increment_seconds": 60},
-      "enabled": true,
+      "enabled": false,
       "notes": "4 vCPU / 16 GB, Ubuntu 24.04. Premium runners (AMD Ryzen 9 7950X3D, $0.004/min) are on by default; jobs fall back to standard runners ($0.0025/min) when the premium fleet is busy. Billed per minute.",
       "pricing_source": "https://www.ubicloud.com/docs/about/pricing"
     },
@@ -607,7 +619,7 @@
       "arch": "arm64",
       "price_per_minute": 0.0025,
       "billing": {"increment_seconds": 60},
-      "enabled": true,
+      "enabled": false,
       "notes": "4 vCPU / 12 GB on Ampere Altra, Ubuntu 24.04, one physical core per vCPU. Billed per minute.",
       "pricing_source": "https://www.ubicloud.com/docs/about/pricing"
     },
@@ -619,7 +631,7 @@
       "price_per_minute": 0.016,
       "billing": {"increment_seconds": 1},
       "pricing_caveat": "4 vCPU hosted agents need the Pro plan, $30 per active user a month.",
-      "enabled": true,
+      "enabled": false,
       "notes": "Buildkite hosted agent (Medium). Runs .buildkite/pipeline.yml, started by the bench-buildkite job. Needs a paid or trial plan.",
       "pricing_source": "https://buildkite.com/platform/pipelines/hosting-options/linux-hosted-agents/",
       "buildkite": {
@@ -653,7 +665,7 @@
       "price_per_minute": 0.0027,
       "billing": {"increment_seconds": 1, "minimum_seconds": 60},
       "pricing_caveat": "Runs in your own AWS account: AWS bills the EC2 spot instance and its disk per second, at spot prices that vary. The RunsOn license is a flat yearly fee ($350 a year on Starter, free for non-commercial use), not per minute.",
-      "enabled": true,
+      "enabled": false,
       "notes": "runs-on.com. m8azn.xlarge (4 vCPU / 16 GB, AMD EPYC at up to 5 GHz), Ubuntu 26.04, a fresh EC2 spot instance per job in the user's own AWS account (us-east-1). Fully cold: no standby instances, which users can turn on (and pay for) to start jobs in a few seconds. Workspace on tmpfs, a RunsOn option enabled here since the suites are not memory constrained; actions/cache, apt and git caches served from S3 in the same region.",
       "pricing_source": "https://runs-on.com/pricing/"
     },
@@ -665,7 +677,7 @@
       "price_per_minute": 0.0019,
       "billing": {"increment_seconds": 1, "minimum_seconds": 60},
       "pricing_caveat": "Runs in your own AWS account: AWS bills the EC2 spot instance and its disk per second, at spot prices that vary. The RunsOn license is a flat yearly fee ($350 a year on Starter, free for non-commercial use), not per minute.",
-      "enabled": true,
+      "enabled": false,
       "notes": "runs-on.com. m9g.xlarge (4 vCPU / 16 GB, AWS Graviton5), Ubuntu 26.04, a fresh EC2 spot instance per job in the user's own AWS account (us-east-1). Fully cold: no standby instances, which users can turn on (and pay for) to start jobs in a few seconds. Workspace on tmpfs, a RunsOn option enabled here since the suites are not memory constrained; actions/cache, apt and git caches served from S3 in the same region.",
       "pricing_source": "https://runs-on.com/pricing/"
     },
@@ -677,7 +689,7 @@
       "os": "macos",
       "price_per_minute": 0.062,
       "billing": {"increment_seconds": 60},
-      "enabled": true,
+      "enabled": false,
       "notes": "Standard M1 runner, free on public repos; priced at GitHub's macOS rate. The 5-core M2 Pro macos-26-xlarge is $0.102.",
       "pricing_source": "https://docs.github.com/en/billing/reference/actions-runner-pricing"
     },
@@ -689,7 +701,7 @@
       "os": "macos",
       "price_per_minute": 0.08,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "Half a Mac: M5 Pro, 9 vCPU, 19 GB. Luxor runs -small as its Half size, a flat $0.08 a minute.",
       "pricing_source": "https://luxor.ai/docs/pricing"
     },
@@ -701,7 +713,7 @@
       "os": "macos",
       "price_per_minute": 0.08,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "M5 Max. Smallest macOS size.",
       "pricing_source": "https://avrea.com/pricing"
     },
@@ -714,7 +726,7 @@
       "price_per_minute": 0.08,
       "billing": {"increment_seconds": 1},
       "pricing_caveat": "Needs a plan: Developer is $20 a month with 2,000 minutes included.",
-      "enabled": true,
+      "enabled": false,
       "notes": "On M4 hosts the job gets 8 CPUs and 20 GB.",
       "pricing_source": "https://depot.dev/docs/github-actions/runner-types"
     },
@@ -726,7 +738,7 @@
       "os": "macos",
       "price_per_minute": 0.08,
       "billing": {"increment_seconds": 60},
-      "enabled": true,
+      "enabled": false,
       "notes": "Smallest macOS size.",
       "pricing_source": "https://docs.warpbuild.com/ci/cloud-runners"
     },
@@ -738,7 +750,7 @@
       "os": "macos",
       "price_per_minute": 0.05,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "M6, macOS 26. Groundbox's only macOS size.",
       "pricing_source": "https://groundbox.dev/macos-ci"
     },
@@ -750,7 +762,7 @@
       "os": "macos",
       "price_per_minute": 0.08,
       "billing": {"increment_seconds": 60},
-      "enabled": true,
+      "enabled": false,
       "notes": "M4. Smallest macOS size.",
       "pricing_source": "https://www.blacksmith.sh/pricing"
     },
@@ -761,7 +773,7 @@
       "arch": "x64",
       "price_per_minute": 0.004,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "coreload.com. Ubuntu 24.04, 4 dedicated AMD Zen 5 cores (4 threads, SMT off), 16 GB, 120 GB NVMe, a fresh KVM microVM per job. Billed per second, no plan or seat fee.",
       "pricing_source": "https://coreload.com/pricing/"
     },
@@ -772,7 +784,7 @@
       "arch": "x64",
       "price_per_minute": 0.002,
       "billing": {"increment_seconds": 1},
-      "enabled": true,
+      "enabled": false,
       "notes": "coreload.com. Ubuntu 24.04, 2 AMD Zen 5 cores with SMT (4 vCPU), 8 GB, 100 GB NVMe, a fresh KVM microVM per job. Billed per second, no plan or seat fee.",
       "pricing_source": "https://coreload.com/pricing/"
     }
