@@ -28,8 +28,16 @@ sudo ethtool -i "$IF"; sudo ethtool -k "$IF" | grep -E 'segmentation|checksum|re
 sudo ethtool -l "$IF" 2>&1 | head -12; sudo ethtool -g "$IF" 2>&1 | head -12
 echo "virtio features: $(cat /sys/class/net/$IF/device/features 2>/dev/null)"
 tc qdisc show dev "$IF"
-sysctl net.core.rmem_max net.core.wmem_max net.ipv4.tcp_rmem net.ipv4.tcp_wmem net.ipv4.tcp_congestion_control net.core.default_qdisc net.core.netdev_max_backlog net.ipv4.tcp_mtu_probing 2>&1
+sysctl net.core.rmem_max net.core.wmem_max net.ipv4.tcp_rmem net.ipv4.tcp_wmem net.ipv4.tcp_congestion_control net.core.default_qdisc net.core.netdev_max_backlog net.ipv4.tcp_mtu_probing net.ipv4.tcp_ecn 2>&1
 env | grep -i _proxy || echo "no proxy variables"
+
+section path mtu
+ip route get 1.1.1.1
+for size in 1472 1452 1432 1400 1372 1352 1300 1252 1232 1200; do
+  if ping -c1 -W2 -M do -s "$size" 1.1.1.1 >/dev/null 2>&1; then echo "largest DF ping payload to 1.1.1.1: $size (packet $((size + 28)))"; break; fi
+done
+ping -c1 -W2 -M do -s 1472 1.1.1.1 2>&1 | grep -iE 'mtu|frag|too long' | head -2
+command -v tracepath >/dev/null && timeout 40 tracepath -n -m 12 1.1.1.1 2>&1 | head -16
 
 section dns
 cat /etc/resolv.conf | grep -v '^#'
@@ -52,23 +60,31 @@ parallel() { # url-builder streams
   for i in $(seq 0 $((n - 1))); do $f "$i" & done; wait
   end=$(date +%s.%N); echo "wall $(elapsed "$start" "$end")s"
 }
-gh_range() { curl -s -r "$(( $1 * 50000000 ))-$(( ($1 + 1) * 50000000 - 1 ))" -o /dev/null -w "stream$1 %{speed_download} B/s %{http_code}\n" "$GH_URL"; }
+gh_range() { curl -sL -r "$(( $1 * 50000000 ))-$(( ($1 + 1) * 50000000 - 1 ))" -o /dev/null -w "stream$1 %{speed_download} B/s %{http_code}\n" "$GH_URL"; }
 cf_range() { curl -s -o /dev/null -w "stream$1 %{speed_download} B/s %{http_code}\n" "$CF_DOWN?bytes=50000000"; }
+ln_range() { curl -s -o /dev/null -w "stream$1 %{speed_download} B/s %{http_code}\n" "$LINODE_URL"; }
+LINODE_URL=http://speedtest.dallas.linode.com/100MB-dallas.bin
 
 section download github cdn
-curl -s -r 0-199999999 -o /dev/null "$GH_URL"   # warm the edge
+curl -sL -r 0-199999999 -o /dev/null "$GH_URL"   # warm the edge
 nstat -n >/dev/null 2>&1
-curl -s -r 0-199999999 -o /dev/null -w "single 200MB: %{speed_download} B/s in %{time_total}s\n" "$GH_URL" &
-sleep 2; ss -tin state established '( dport = :443 )' | grep -E 'rtt|cwnd' | head -4; wait
+curl -sL -r 0-199999999 -o /dev/null -w "single 200MB: %{speed_download} B/s in %{time_total}s %{http_code}\n" "$GH_URL" &
+sleep 2; ss -tin state established '( dport = :443 )' | grep -E 'rtt|cwnd|mss' | head -4; wait
 counters
 nstat -n >/dev/null 2>&1
 parallel gh_range 4
 counters
 
 section download cloudflare
-curl -s -o /dev/null -w "single 100MB: %{speed_download} B/s in %{time_total}s %{http_code}\n" "$CF_DOWN?bytes=100000000"
+curl -s -o /dev/null -w "single 50MB: %{speed_download} B/s in %{time_total}s %{http_code}\n" "$CF_DOWN?bytes=50000000"
 nstat -n >/dev/null 2>&1
 parallel cf_range 4
+counters
+
+section download linode dallas
+curl -s -o /dev/null -w "single 100MB: %{speed_download} B/s in %{time_total}s %{http_code} ip=%{remote_ip} connect=%{time_connect}\n" "$LINODE_URL"
+nstat -n >/dev/null 2>&1
+parallel ln_range 4
 counters
 
 section upload cloudflare
@@ -123,15 +139,28 @@ print(f"walk /usr/lib/gcc: {n} files in {time.perf_counter() - t:.3f}s")
 t = time.perf_counter(); n = 0
 for root, dirs, files in os.walk("/usr/share/doc"): n += len(files)
 print(f"walk /usr/share/doc: {n} files in {time.perf_counter() - t:.3f}s")
+# The first lookup after the share's attribute and entry timeouts lapse goes
+# back to virtiofsd; --cache=always keeps them for much longer than 1 s.
+for label, path in [("existing", "/usr/include/stdlib.h"), ("missing", "/usr/include/nonexistent-reval.h")]:
+    samples = []
+    for _ in range(5):
+        try: os.stat(path)
+        except FileNotFoundError: pass
+        time.sleep(1.5)
+        t = time.perf_counter()
+        try: os.stat(path)
+        except FileNotFoundError: pass
+        samples.append((time.perf_counter() - t) * 1e6)
+    print(f"stat after 1.5 s idle, root {label}: " + " ".join(f"{s:.1f}" for s in samples) + " us")
 EOF
 
 section redis build
 cd /tmp && curl -sL "https://github.com/redis/redis/archive/refs/tags/$REDIS_VERSION.tar.gz" -o redis.tgz
-build() { # dir label
+build() { # dir label [jobs]
   rm -rf "$1/redis-$REDIS_VERSION"; tar xzf /tmp/redis.tgz -C "$1"
   vmstat 1 > "/tmp/vmstat-$2.log" & local v=$!
   local s=$(date +%s.%N)
-  make -s -C "$1/redis-$REDIS_VERSION/src" -j"$(nproc)" MALLOC=libc BUILD_TLS=no >/dev/null 2>&1
+  make -s -C "$1/redis-$REDIS_VERSION/src" -j"${3:-$(nproc)}" MALLOC=libc BUILD_TLS=no >/dev/null 2>&1
   local e=$(date +%s.%N); kill $v
   awk -v label="$2" -v secs="$(elapsed "$s" "$e")" 'NR > 3 {us+=$13; sy+=$14; id+=$15; wa+=$16; st+=$17; n++} END {printf "%-22s %6.1fs  us %4.1f  sy %4.1f  idle %4.1f  iowait %4.1f  steal %4.1f\n", label, secs, us/n, sy/n, id/n, wa/n, st/n}' "/tmp/vmstat-$2.log"
 }
@@ -139,5 +168,6 @@ mkdir -p /home/runner/probe-build /dev/shm/probe-build
 build /home/runner/probe-build "block disk, first"
 build /home/runner/probe-build "block disk, second"
 build /dev/shm/probe-build "tmpfs"
+build /dev/shm/probe-build "tmpfs, -j8" 8
 cat /proc/pressure/cpu /proc/pressure/io 2>/dev/null
 section done
