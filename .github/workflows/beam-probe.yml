@@ -9,13 +9,19 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  docker-steps:
+  memory:
     strategy:
       fail-fast: false
       matrix:
         runner: [stage-org-permissions-4vcpu-ubuntu-2404, ubuntu-24.04]
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-      - run: bash probe/docker-steps.sh
+      - run: |
+          grep -H . /sys/kernel/mm/transparent_hugepage/enabled /sys/kernel/mm/transparent_hugepage/defrag
+          grep -E 'MemTotal|MemFree|MemAvailable|AnonHugePages' /proc/meminfo
+          lscpu | grep -E 'Model name|^CPU\(s\)|Hypervisor'
+          gcc -O2 -o /tmp/memprobe probe/memprobe.c
+          /tmp/memprobe
+          /tmp/memprobe
