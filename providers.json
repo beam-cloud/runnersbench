@@ -291,8 +291,8 @@
       "arch": "x64",
       "price_per_minute": 0.00138888,
       "billing": {"increment_seconds": 1},
-      "enabled": false,
-      "notes": "run.cloud. Ubuntu 24.04, 4 vCPU, 16 GB, one fresh Firecracker microVM per job, restored from a prewarmed snapshot. Parked: on 18 December no runner picked up its jobs for over an hour. Billed per second as sandbox usage: $0.00000492 per physical core-second (one core is two vCPUs) plus $0.00000083175 per GiB-second.",
+      "enabled": true,
+      "notes": "run.cloud. Ubuntu 24.04, 4 vCPU, 16 GB, one fresh Firecracker microVM per job, restored from a prewarmed snapshot. Billed per second as sandbox usage: $0.00000492 per physical core-second (one core is two vCPUs) plus $0.00000083175 per GiB-second.",
       "pricing_source": "https://run.cloud/pricing"
     },
     {
