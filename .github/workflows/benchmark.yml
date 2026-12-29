@@ -1,4 +1,4 @@
-name: Benchmark
+name: Benchmark (fresh branch)
 
 on:
   workflow_dispatch:
